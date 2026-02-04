@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCR Asset Extraction - Testing Interface</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <span class="icon">🔍</span>
+                    OCR Asset Extraction
+                </h1>
+                <p class="subtitle">Test the asset extraction service with sample documents or upload your own</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="card">
+                    <h2 class="section-title">Upload Documents</h2>
+                    
+                    <!-- Sample Documents -->
+                    <div class="sample-docs">
+                        <p class="sample-label">Quick Test with Samples:</p>
+                        <div class="sample-buttons">
+                            <button class="sample-btn" data-sample="nameplate">
+                                <span class="sample-icon">📋</span>
+                                AC Nameplate
+                            </button>
+                            <button class="sample-btn" data-sample="warranty">
+                                <span class="sample-icon">📜</span>
+                                Warranty Card
+                            </button>
+                            <button class="sample-btn" data-sample="invoice">
+                                <span class="sample-icon">🧾</span>
+                                Invoice/PO
+                            </button>
+                            <button class="sample-btn" data-sample="all">
+                                <span class="sample-icon">📦</span>
+                                All Documents
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+
+                    <!-- File Upload Dropzone -->
+                    <div class="dropzone" id="dropzone">
+                        <input type="file" id="fileInput" multiple accept=".pdf,.png,.jpg,.jpeg,.zip" hidden>
+                        <div class="dropzone-content">
+                            <div class="upload-icon">📁</div>
+                            <p class="dropzone-text">Drag & drop files here</p>
+                            <p class="dropzone-subtext">or click to browse</p>
+                            <p class="dropzone-formats">Supports: PDF, PNG, JPG, JPEG, ZIP</p>
+                        </div>
+                    </div>
+
+                    <!-- Selected Files -->
+                    <div id="selectedFiles" class="selected-files"></div>
+
+                    <!-- Extract Button -->
+                    <button id="extractBtn" class="extract-btn" disabled>
+                        <span class="btn-icon">⚡</span>
+                        Extract Asset Data
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="card">
+                    <div class="results-header">
+                        <h2 class="section-title">Extraction Results</h2>
+                        <button id="copyBtn" class="copy-btn">
+                            <span>📋</span> Copy JSON
+                        </button>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="tabs">
+                        <button class="tab active" data-tab="fields">Extracted Fields</button>
+                        <button class="tab" data-tab="confidence">Confidence Scores</button>
+                        <button class="tab" data-tab="metadata">Metadata</button>
+                        <button class="tab" data-tab="raw">Raw JSON</button>
+                    </div>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content">
+                        <!-- Extracted Fields Tab -->
+                        <div class="tab-pane active" id="fields-pane">
+                            <div id="fieldsContent" class="fields-grid"></div>
+                        </div>
+
+                        <!-- Confidence Scores Tab -->
+                        <div class="tab-pane" id="confidence-pane">
+                            <div id="confidenceContent" class="confidence-list"></div>
+                        </div>
+
+                        <!-- Metadata Tab -->
+                        <div class="tab-pane" id="metadata-pane">
+                            <div id="metadataContent" class="metadata-grid"></div>
+                        </div>
+
+                        <!-- Raw JSON Tab -->
+                        <div class="tab-pane" id="raw-pane">
+                            <pre id="rawContent" class="json-display"></pre>
+                        </div>
+                    </div>
+
+                    <!-- Warnings -->
+                    <div id="warningsSection" class="warnings-section" style="display: none;">
+                        <h3 class="warnings-title">⚠️ Warnings</h3>
+                        <ul id="warningsList" class="warnings-list"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading Overlay -->
+            <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+                <div class="loading-content">
+                    <div class="spinner"></div>
+                    <p class="loading-text">Processing documents...</p>
+                    <p class="loading-subtext">This may take a few moments</p>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message" style="display: none;">
+                <div class="error-content">
+                    <span class="error-icon">❌</span>
+                    <div class="error-text">
+                        <p class="error-title">Error</p>
+                        <p id="errorText" class="error-description"></p>
+                    </div>
+                    <button id="closeError" class="close-error">×</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Asset Extraction Service v1.0 | Powered by Tesseract OCR</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
